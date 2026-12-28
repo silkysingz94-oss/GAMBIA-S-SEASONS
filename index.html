@@ -4,234 +4,533 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Gambia | Two Climatic Seasons</title>
+<title>SILKYSINGZ GEOAI | The Gambia Two-Season Climate Twin</title>
 <style>
 :root{
+ --red:#CE1126;
+ --blue:#0C1C8C;
+ --green:#3A7728;
  --dry:#f4b942;
  --rain:#38a9e8;
- --bg:#030712;
- --white:#f8fafc;
- --muted:#aab7cc;
+ --bg:#080e1b;
+ --panel:#111c30;
+ --line:#263750;
+ --text:#f5f7fb;
+ --muted:#aab8cc;
 }
 *{box-sizing:border-box}
+html,body{height:100%;margin:0}
 body{
- margin:0;
- background:radial-gradient(ellipse at center,#111c36,#030712 75%);
- color:var(--white);
  font-family:Arial,Helvetica,sans-serif;
- min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ overflow:hidden;
 }
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.app{position:relative;z-index:1;max-width:1050px;margin:auto;padding:25px 18px}
-header{text-align:center}
-h1{font-size:clamp(25px,5vw,48px);margin:0;letter-spacing:2px}
-.subtitle{color:#78c8ff;font-size:clamp(15px,2.8vw,23px);font-weight:bold;letter-spacing:2px;margin-top:10px}
-.rule{height:2px;width:230px;max-width:70%;background:#65b8fa;margin:18px auto}
-.day{font-size:clamp(27px,4vw,39px);font-weight:900;text-align:center;margin:22px}
-.season{text-align:center;min-height:75px;margin-top:25px}
-.season h2{font-size:clamp(23px,4vw,32px);margin:0 0 7px;letter-spacing:2px}
-.season p{color:#d5deec;margin:0;font-size:16px}
-.scene{width:100%;max-width:850px;margin:auto}
-svg{width:100%;height:auto;display:block;overflow:visible}
-.orbit{fill:none;stroke:#fff;stroke-width:2;opacity:.7}
-.guide{stroke:#aab7cc;stroke-width:1.4;stroke-dasharray:8 9;opacity:.5}
-.seasonArc{fill:none;stroke-width:8;stroke-linecap:round}
-.sunGlow{fill:url(#glow)}
-.sun{fill:url(#sun);stroke:#ff8b21;stroke-width:4}
-.earth{fill:url(#earth);stroke:#75caff;stroke-width:2}
-.land{fill:#60b978;stroke:#2c8656;stroke-width:1}
-.axis{stroke:#fff0a4;stroke-width:2}
-.seasonLabel{font-size:24px;font-weight:900;letter-spacing:1px}
-.seasonSub{fill:#d1d9e8;font-size:15px}
-#earthGroup{transition:transform .08s linear}
-.timeline{max-width:800px;margin:20px auto;padding:18px;background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px}
-.timelineHead{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:12px}
-input[type=range]{width:100%;accent-color:#66bbff}
-.buttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:17px}
-button{padding:11px 18px;border:1px solid #ffffff35;border-radius:7px;background:#17243d;color:white;font-size:11px;font-weight:bold;cursor:pointer}
-button:hover{background:#29436b}
-button.primary{background:#1267a9;border-color:#58baff}
-.seasonTrack{display:grid;grid-template-columns:7fr 5fr;gap:8px;margin:25px auto 10px;max-width:800px}
-.track{height:15px;border-radius:20px;cursor:pointer}
-.trackLabels{display:grid;grid-template-columns:7fr 5fr;gap:8px;text-align:center;font-size:13px;font-weight:900;letter-spacing:1px}
-.trackLabels span{cursor:pointer}
-.info{max-width:760px;text-align:center;line-height:1.7;margin:25px auto;color:#cbd5e1;font-size:15px}
-.info strong{color:white}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:800px;margin:25px auto}
-.fact{background:#ffffff0b;border:1px solid #ffffff20;border-radius:9px;text-align:center;padding:15px 7px}
-.fact strong{display:block;color:#78c8ff;font-size:22px;margin-bottom:5px}
-.fact span{font-size:10px;color:#bdc9da;letter-spacing:1px}
-.note{max-width:800px;margin:18px auto;padding:13px 15px;border-left:3px solid #55b8ef;background:#ffffff0b;color:#c6d3e6;font-size:12px;line-height:1.6}
-footer{text-align:center;color:#8291a8;font-size:10px;line-height:1.7;margin:25px auto}
-@media(max-width:600px){
- .app{padding:20px 10px}
- .season h2{font-size:22px}
- .season p{font-size:13px}
- .trackLabels{font-size:10px}
- .facts{gap:5px}
- .fact strong{font-size:18px}
- .fact span{font-size:8px}
+header{
+ height:66px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 18px;
+ background:#101827;
+ border-bottom:3px solid var(--red);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.flag{
+ width:34px;height:23px;
+ background:linear-gradient(to bottom,
+ #CE1126 0 33%,white 33% 40%,
+ #0C1C8C 40% 60%,white 60% 67%,
+ #3A7728 67%);
+}
+.brand h1{font-size:15px;margin:0;letter-spacing:1.5px}
+.brand small{display:block;font-size:9px;color:#9eacc0;margin-top:4px}
+.headerRight{text-align:right;font-size:10px;color:#b8c4d6;line-height:1.5}
+main{
+ height:calc(100% - 66px);
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
+ padding:9px;
+ min-height:0;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:7px;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ min-height:0;
+ overflow:hidden;
+}
+.panelHead{
+ height:45px;
+ flex:none;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 13px;
+ border-bottom:1px solid var(--line);
+ background:#142138;
+}
+.panelHead h2{font-size:11px;letter-spacing:1px;margin:0}
+.panelHead span{font-size:9px;color:#91a4c0}
+.panelBody{
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ padding:13px;
+ scrollbar-width:thin;
+ scrollbar-color:#405573 transparent;
+}
+.section{margin-bottom:19px}
+.sectionTitle{
+ color:#9eb3d1;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.2px;
+ padding-bottom:7px;
+ border-bottom:1px solid var(--line);
+ margin:0 0 10px;
+}
+label{
+ display:block;
+ font-size:11px;
+ color:#c4d0e0;
+ margin:10px 0 6px;
+}
+select,input[type=number]{
+ width:100%;
+ padding:9px;
+ border:1px solid #40516b;
+ border-radius:5px;
+ background:#0b1425;
+ color:white;
+ font-size:11px;
+}
+input[type=range]{width:100%;accent-color:#55b9f0}
+button{
+ padding:9px 11px;
+ border:1px solid #425675;
+ border-radius:5px;
+ background:#1b2d49;
+ color:white;
+ font-size:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#2c466b}
+button.primary{background:#1769a9;border-color:#51a8ed}
+button.dry{background:#795b1d;border-color:var(--dry)}
+button.rain{background:#12547d;border-color:var(--rain)}
+.buttonRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.check{
+ display:flex;align-items:center;gap:8px;
+ font-size:11px;color:#d2dbea;margin:9px 0;
+}
+.check input{accent-color:#55b9f0}
+.small{font-size:10px;color:var(--muted);line-height:1.6}
+.status{
+ margin-top:9px;padding:9px;
+ background:#0a1528;border:1px solid #273b59;
+ border-radius:5px;font-size:10px;color:#b9c8dd;line-height:1.5;
+}
+.centerPanel{position:relative}
+.visualArea{
+ flex:1;min-height:0;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:7px;
+ position:relative;
+ background:radial-gradient(ellipse at center,#172747 0%,#091222 68%,#060b14 100%);
+ overflow:hidden;
+}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.visualTop{
+ position:absolute;top:13px;left:10px;right:10px;
+ text-align:center;z-index:2;
+}
+.visualTop strong{font-size:clamp(15px,1.6vw,23px);letter-spacing:1.5px}
+.visualTop div{font-size:11px;color:#9dcfff;margin-top:5px}
+#orbitSvg{width:100%;max-height:100%;position:relative;z-index:1}
+.seasonBadge{
+ position:absolute;bottom:13px;left:10px;right:10px;
+ text-align:center;font-size:12px;font-weight:bold;
+ z-index:2;
+}
+.centerFooter{
+ flex:none;padding:9px;text-align:center;
+ font-size:9px;color:#879bb8;border-top:1px solid var(--line);
+}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{
+ background:#0a1528;border:1px solid #2a3d59;
+ padding:11px;border-radius:6px;
+}
+.kpi span{display:block;font-size:9px;color:#9eb0c9;text-transform:uppercase}
+.kpi strong{display:block;font-size:19px;margin-top:7px}
+.metric{
+ display:flex;justify-content:space-between;
+ gap:8px;padding:9px 0;border-bottom:1px solid #263750;
+ font-size:11px;
+}
+.metric b{text-align:right}
+.calendar{
+ display:grid;grid-template-columns:repeat(12,1fr);
+ gap:3px;margin:12px 0;
+}
+.month{
+ text-align:center;padding:9px 1px;
+ border-radius:3px;font-size:9px;font-weight:bold;
+}
+.dryMonth{background:#795b1d;color:#ffe2a0}
+.rainMonth{background:#12547d;color:#bceaff}
+.legendRow{display:flex;align-items:center;gap:7px;margin:8px 0;font-size:10px;color:#c6d3e5}
+.dot{width:10px;height:10px;border-radius:50%}
+footer{
+ flex:none;padding:9px 12px;
+ border-top:1px solid var(--line);
+ color:#8394ac;font-size:9px;line-height:1.5;
+}
+@media(max-width:800px){
+ body{overflow:auto}
+ header{position:sticky;top:0;z-index:5}
+ main{
+  height:auto;min-height:calc(100% - 66px);
+  display:flex;flex-direction:column;
+ }
+ .panel{min-height:430px}
+ .centerPanel{height:650px;min-height:650px;order:-1}
+ .panelBody{max-height:520px}
 }
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="app">
 
 <header>
- <h1>THE GAMBIA'S SEASONS</h1>
- <div class="subtitle">365-DAY CLIMATIC CYCLE</div>
- <div class="rule"></div>
- <div class="day" id="dayDisplay">DAY 355</div>
+ <div class="brand">
+  <div class="flag"></div>
+  <div>
+   <h1>SILKYSINGZ GEOAI</h1>
+   <small>THE GAMBIA | TWO-SEASON CLIMATIC CYCLE</small>
+  </div>
+ </div>
+ <div class="headerRight">
+  CLIMATE EDUCATION & SPATIAL INTELLIGENCE<br>
+  365-DAY ANNUAL CYCLE
+ </div>
 </header>
 
-<div class="season">
- <h2 id="seasonName" style="color:var(--dry)">DRY SEASON</h2>
- <p id="seasonDate">November – May</p>
-</div>
+<main>
 
-<div class="scene">
-<svg viewBox="0 0 800 690" aria-label="Illustration of Earth's orbit and the two climatic seasons in The Gambia">
-<defs>
- <radialGradient id="glow">
-  <stop offset="0%" stop-color="#ffb52e" stop-opacity=".5"/>
-  <stop offset="100%" stop-color="#ff8b21" stop-opacity="0"/>
- </radialGradient>
- <radialGradient id="sun">
-  <stop offset="0%" stop-color="#fff5a0"/>
-  <stop offset="60%" stop-color="#ffb21d"/>
-  <stop offset="100%" stop-color="#ff7414"/>
- </radialGradient>
- <radialGradient id="earth" cx="35%" cy="30%">
-  <stop offset="0%" stop-color="#a1e3ff"/>
-  <stop offset="60%" stop-color="#247bc0"/>
-  <stop offset="100%" stop-color="#082e69"/>
- </radialGradient>
- <clipPath id="earthClip"><circle r="43"/></clipPath>
-</defs>
-
-<!-- Orbit -->
-<circle class="orbit" cx="400" cy="335" r="255"/>
-
-<!-- Approximate seasonal orbit sectors -->
-<path class="seasonArc" stroke="#f4b942"
- d="M400 80 A255 255 0 1 1 400 590"/>
-<path class="seasonArc" stroke="#38a9e8"
- d="M400 590 A255 255 0 0 1 400 80"/>
-
-<!-- Reference lines -->
-<line class="guide" x1="400" y1="55" x2="400" y2="615"/>
-<line class="guide" x1="125" y1="335" x2="675" y2="335"/>
-
-<!-- Sun -->
-<circle class="sunGlow" cx="400" cy="335" r="115"/>
-<circle class="sun" cx="400" cy="335" r="63"/>
-<text x="400" y="432" text-anchor="middle" fill="#ffe3a2" font-size="21" font-weight="bold">SUN</text>
-
-<!-- Seasonal labels -->
-<text class="seasonLabel" x="400" y="35" text-anchor="middle" fill="#f4b942">DRY SEASON</text>
-<text class="seasonSub" x="400" y="58" text-anchor="middle">November – May</text>
-
-<text class="seasonLabel" x="400" y="665" text-anchor="middle" fill="#38a9e8">RAINY SEASON</text>
-<text class="seasonSub" x="400" y="687" text-anchor="middle">June – October</text>
-
-<text x="130" y="220" fill="#f4b942" font-size="15" font-weight="bold">HARMATTAN</text>
-<text x="130" y="242" fill="#cbd5e1" font-size="12">Dry and dusty winds</text>
-
-<text x="570" y="470" fill="#38a9e8" font-size="15" font-weight="bold">MONSOON</text>
-<text x="570" y="492" fill="#cbd5e1" font-size="12">Rain-bearing winds</text>
-
-<!-- Earth moving around orbit -->
-<g id="earthGroup" transform="translate(400 80)">
- <circle class="earth" r="43"/>
- <g clip-path="url(#earthClip)">
-  <path class="land" d="M-35,-20 L-20,-32 -8,-24 -8,-12 -20,-5 -26,7 -38,0Z"/>
-  <path class="land" d="M-8,0 L8,-5 18,4 12,19 5,32 -4,20 -12,10Z"/>
-  <path class="land" d="M10,-29 L25,-25 37,-13 29,-4 18,-10 8,-5Z"/>
-  <path class="land" d="M18,9 L35,5 42,20 29,32 17,27 10,17Z"/>
- </g>
- <!-- Axial tilt: illustrative, not a seasonal control -->
- <line class="axis" x1="-18" y1="58" x2="18" y2="-58"/>
- <text x="48" y="-50" fill="#fff0a4" font-size="17" font-weight="bold">23.5°</text>
-</g>
-</svg>
-</div>
-
-<div class="seasonTrack">
- <div class="track" id="dryTrack" style="background:#f4b942"></div>
- <div class="track" id="rainTrack" style="background:#38a9e8"></div>
-</div>
-<div class="trackLabels">
- <span id="dryLabel" style="color:#f4b942">DRY SEASON · NOV–MAY</span>
- <span id="rainLabel" style="color:#38a9e8">RAINY SEASON · JUN–OCT</span>
-</div>
-
-<div class="timeline">
- <div class="timelineHead">
-  <strong>ANNUAL CLIMATIC CYCLE</strong>
-  <strong id="dayValue">355 / 365</strong>
+<!-- LEFT PANEL -->
+<section class="panel">
+ <div class="panelHead">
+  <h2>CONTROLS & SIMULATION</h2>
+  <span>01 / INPUTS</span>
  </div>
- <input type="range" id="daySlider" min="1" max="365" value="355">
- <div class="buttons">
-  <button id="previous">◀ PREVIOUS</button>
-  <button class="primary" id="play">▶ PLAY CYCLE</button>
-  <button id="next">NEXT ▶</button>
-  <button id="reset">↺ RESET</button>
- </div>
-</div>
+ <div class="panelBody">
 
-<div class="info" id="explanation">
- The Gambia experiences two main climatic seasons: a dry season and a rainy season.
-</div>
+  <div class="section">
+   <p class="sectionTitle">ANNUAL ORBIT CONTROL</p>
+   <label for="daySlider">Day of the year</label>
+   <input id="daySlider" type="range" min="1" max="365" value="355">
+   <div class="metric">
+    <span>Simulation day</span><b id="dayValue">355 / 365</b>
+   </div>
+   <div class="buttonRow">
+    <button id="previous">◀ PREVIOUS</button>
+    <button class="primary" id="play">▶ PLAY</button>
+    <button id="next">NEXT ▶</button>
+    <button id="reset">↺ RESET</button>
+   </div>
+  </div>
 
-<div class="facts">
- <div class="fact">
-  <strong>Nov–May</strong>
-  <span>Dry season</span>
- </div>
- <div class="fact">
-  <strong>Jun–Oct</strong>
-  <span>Rainy season</span>
- </div>
- <div class="fact">
-  <strong>West Africa</strong>
-  <span>Monsoon climate</span>
- </div>
-</div>
+  <div class="section">
+   <p class="sectionTitle">SELECT CLIMATIC SEASON</p>
+   <button class="dry" id="selectDry">DRY SEASON</button>
+   <button class="rain" id="selectRain">RAINY SEASON</button>
+   <label for="monthSelect">Jump to month</label>
+   <select id="monthSelect">
+    <option value="0">January</option>
+    <option value="1">February</option>
+    <option value="2">March</option>
+    <option value="3">April</option>
+    <option value="4">May</option>
+    <option value="5">June</option>
+    <option value="6">July</option>
+    <option value="7">August</option>
+    <option value="8">September</option>
+    <option value="9">October</option>
+    <option value="10">November</option>
+    <option value="11">December</option>
+   </select>
+  </div>
 
-<div class="note">
- <strong>Scientific interpretation:</strong> The orbit is a conceptual annual calendar.
- The dry and rainy seasons in The Gambia are primarily associated with the seasonal
- movement of the West African monsoon and the Intertropical Convergence Zone (ITCZ).
- They are not four astronomical seasons, and the Earth's 23.5° axial tilt alone does
- not explain the timing of rainfall in The Gambia.
-</div>
+  <div class="section">
+   <p class="sectionTitle">VISUALIZATION SETTINGS</p>
+   <label class="check"><input id="starToggle" type="checkbox" checked> Star background</label>
+   <label class="check"><input id="orbitToggle" type="checkbox" checked> Show orbital path</label>
+   <label class="check"><input id="labelToggle" type="checkbox" checked> Show season labels</label>
+   <label class="check"><input id="axisToggle" type="checkbox" checked> Show Earth's axial tilt</label>
+  </div>
 
-<footer>
- SILKYSINGZ GEOAI • THE GAMBIA CLIMATE EDUCATION<br>
- Interactive educational visualization | Produced by Ansu Singhateh
-</footer>
-</div>
+  <div class="section">
+   <p class="sectionTitle">SEASONAL CALENDAR</p>
+   <div class="small">
+    <b>Dry season:</b> November to May<br><br>
+    <b>Rainy season:</b> June to October
+   </div>
+   <div class="status" id="controlStatus">
+    The simulation is ready. Move the slider or press Play.
+   </div>
+  </div>
+
+ </div>
+ <footer>
+  Produced by Ansu Singhateh<br>
+  GIS Analyst | GIS / Cartography Unit<br>
+  Gambia Bureau of Statistics
+ </footer>
+</section>
+
+<!-- MIDDLE PANEL -->
+<section class="panel centerPanel">
+ <div class="panelHead">
+  <h2>EARTH ORBIT VISUALIZATION</h2>
+  <span>02 / MAIN VIEW</span>
+ </div>
+
+ <div class="visualArea">
+  <canvas id="stars"></canvas>
+
+  <div class="visualTop">
+   <strong>THE GAMBIA'S TWO SEASONS</strong>
+   <div>EARTH • SUN • ANNUAL CLIMATIC CYCLE</div>
+  </div>
+
+  <svg id="orbitSvg" viewBox="0 0 600 650" preserveAspectRatio="xMidYMid meet">
+   <defs>
+    <radialGradient id="sunGlow">
+     <stop offset="0%" stop-color="#ffb32c" stop-opacity=".65"/>
+     <stop offset="100%" stop-color="#ff8a15" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunGrad">
+     <stop offset="0%" stop-color="#fff5a0"/>
+     <stop offset="60%" stop-color="#ffb51d"/>
+     <stop offset="100%" stop-color="#ff7412"/>
+    </radialGradient>
+    <radialGradient id="earthGrad" cx="35%" cy="30%">
+     <stop offset="0%" stop-color="#a1e3ff"/>
+     <stop offset="60%" stop-color="#247bc0"/>
+     <stop offset="100%" stop-color="#082e69"/>
+    </radialGradient>
+    <clipPath id="earthClip"><circle r="36"/></clipPath>
+   </defs>
+
+   <!-- Orbit paths -->
+   <circle id="orbitPath" cx="300" cy="325" r="220"
+    fill="none" stroke="#d6e5f5" stroke-width="2" opacity=".65"/>
+
+   <!-- Dry and rainy orbit segments -->
+   <path id="dryArc" d="M300 105 A220 220 0 1 1 300 545"
+    fill="none" stroke="#f4b942" stroke-width="7" stroke-linecap="round"/>
+   <path id="rainArc" d="M300 545 A220 220 0 0 1 300 105"
+    fill="none" stroke="#38a9e8" stroke-width="7" stroke-linecap="round"/>
+
+   <line x1="300" y1="80" x2="300" y2="570"
+    stroke="#aab8cc" stroke-dasharray="7 8" opacity=".35"/>
+   <line x1="55" y1="325" x2="545" y2="325"
+    stroke="#aab8cc" stroke-dasharray="7 8" opacity=".35"/>
+
+   <!-- Sun -->
+   <circle cx="300" cy="325" r="115" fill="url(#sunGlow)"/>
+   <circle cx="300" cy="325" r="54" fill="url(#sunGrad)"
+    stroke="#ff8b21" stroke-width="3"/>
+   <text x="300" y="405" text-anchor="middle"
+    fill="#ffe3a2" font-size="18" font-weight="bold">SUN</text>
+
+   <!-- Season labels -->
+   <g id="seasonLabels">
+    <text x="300" y="45" text-anchor="middle"
+     fill="#f4b942" font-size="19" font-weight="bold">DRY SEASON</text>
+    <text x="300" y="66" text-anchor="middle"
+     fill="#d2d9e6" font-size="12">NOVEMBER – MAY</text>
+
+    <text x="300" y="605" text-anchor="middle"
+     fill="#38a9e8" font-size="19" font-weight="bold">RAINY SEASON</text>
+    <text x="300" y="625" text-anchor="middle"
+     fill="#d2d9e6" font-size="12">JUNE – OCTOBER</text>
+   </g>
+
+   <!-- Moving Earth -->
+   <g id="earthGroup" transform="translate(300 105)">
+    <circle r="36" fill="url(#earthGrad)" stroke="#6cc6ff" stroke-width="2"/>
+    <g clip-path="url(#earthClip)">
+     <path d="M-30 -17 L-18 -27 -7 -20 -8 -10 -18 -4 -23 8 -35 0Z"
+      fill="#65bd7d"/>
+     <path d="M-7 0 L8 -5 17 4 12 17 5 27 -4 17 -12 8Z"
+      fill="#65bd7d"/>
+     <path d="M9 -24 L23 -22 34 -12 26 -3 17 -8 8 -4Z"
+      fill="#65bd7d"/>
+     <path d="M16 8 L30 5 38 18 26 29 15 24 9 15Z"
+      fill="#65bd7d"/>
+    </g>
+    <g id="earthAxis">
+     <line x1="-15" y1="48" x2="15" y2="-48"
+      stroke="#fff1a0" stroke-width="2.5"/>
+     <text x="42" y="-43" fill="#fff1a0"
+      font-size="14" font-weight="bold">23.5°</text>
+    </g>
+   </g>
+  </svg>
+
+  <div class="seasonBadge" id="middleSeason">
+   DRY SEASON | NOVEMBER – MAY
+  </div>
+ </div>
+ <div class="centerFooter">
+  Conceptual orbital illustration • Seasonal timing is approximate
+ </div>
+</section>
+
+<!-- RIGHT PANEL -->
+<section class="panel">
+ <div class="panelHead">
+  <h2>CLIMATE ANALYTICS</h2>
+  <span>03 / INFORMATION</span>
+ </div>
+ <div class="panelBody">
+
+  <div class="section">
+   <p class="sectionTitle">CURRENT SEASON</p>
+   <div class="kpis">
+    <div class="kpi">
+     <span>Current day</span>
+     <strong id="currentDay">355</strong>
+    </div>
+    <div class="kpi">
+     <span>Current month</span>
+     <strong id="currentMonth">DEC</strong>
+    </div>
+    <div class="kpi">
+     <span>Season</span>
+     <strong id="currentSeason" style="font-size:14px">DRY</strong>
+    </div>
+    <div class="kpi">
+     <span>Annual cycle</span>
+     <strong>365</strong>
+    </div>
+   </div>
+  </div>
+
+  <div class="section">
+   <p class="sectionTitle">SEASONAL CHARACTERISTICS</p>
+   <div class="metric">
+    <span>Dry season</span><b style="color:var(--dry)">November–May</b>
+   </div>
+   <div class="metric">
+    <span>Rainy season</span><b style="color:var(--rain)">June–October</b>
+   </div>
+   <div class="metric">
+    <span>Dry season winds</span><b>Harmattan</b>
+   </div>
+   <div class="metric">
+    <span>Rainy season winds</span><b>Monsoon</b>
+   </div>
+  </div>
+
+  <div class="section">
+   <p class="sectionTitle">ANNUAL MONTHLY CALENDAR</p>
+   <div class="calendar" id="calendar">
+    <div class="month dryMonth">JAN</div>
+    <div class="month dryMonth">FEB</div>
+    <div class="month dryMonth">MAR</div>
+    <div class="month dryMonth">APR</div>
+    <div class="month dryMonth">MAY</div>
+    <div class="month rainMonth">JUN</div>
+    <div class="month rainMonth">JUL</div>
+    <div class="month rainMonth">AUG</div>
+    <div class="month rainMonth">SEP</div>
+    <div class="month rainMonth">OCT</div>
+    <div class="month dryMonth">NOV</div>
+    <div class="month dryMonth">DEC</div>
+   </div>
+   <div class="legendRow">
+    <span class="dot" style="background:var(--dry)"></span>
+    Dry season
+   </div>
+   <div class="legendRow">
+    <span class="dot" style="background:var(--rain)"></span>
+    Rainy season
+   </div>
+  </div>
+
+  <div class="section">
+   <p class="sectionTitle">CLIMATIC EXPLANATION</p>
+   <div class="status" id="seasonDescription">
+    The dry season is generally characterised by little rainfall and the influence of dry north-easterly Harmattan winds.
+   </div>
+  </div>
+
+  <div class="section">
+   <p class="sectionTitle">SCIENTIFIC CONTEXT</p>
+   <p class="small">
+    The Gambia's seasonal cycle is closely associated with the West African
+    monsoon and the seasonal movement of the Intertropical Convergence Zone (ITCZ).
+   </p>
+   <p class="small">
+    The rainy season brings moist south-westerly winds and most of the
+    country's annual rainfall. The dry season is generally dominated by
+    dry continental air.
+   </p>
+   <p class="small">
+    The dates shown are a simplified national calendar. Actual rainfall
+    onset and cessation vary between years and locations.
+   </p>
+  </div>
+
+  <div class="section">
+   <p class="sectionTitle">INTERPRETATION</p>
+   <div class="status">
+    This is a conceptual climate-education visualization. It does not
+    represent measured rainfall, temperature, satellite observations,
+    or a forecast.
+   </div>
+  </div>
+
+ </div>
+ <footer>
+  SILKYSINGZ GEOAI • Research and educational use<br>
+  Gambia Bureau of Statistics
+ </footer>
+</section>
+
+</main>
 
 <script>
-/* Star background */
+/* STAR FIELD */
 const canvas=document.getElementById("stars");
 const ctx=canvas.getContext("2d");
 let stars=[];
 
 function makeStars(){
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
+ const rect=canvas.getBoundingClientRect();
+ canvas.width=rect.width*devicePixelRatio;
+ canvas.height=rect.height*devicePixelRatio;
  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- stars=Array.from({length:230},()=>({
-  x:Math.random()*innerWidth,
-  y:Math.random()*innerHeight,
+ stars=Array.from({length:180},()=>({
+  x:Math.random()*rect.width,
+  y:Math.random()*rect.height,
   r:Math.random()*1.4+.2,
   a:Math.random()*.7+.2
  }));
+ drawStars();
 }
 function drawStars(){
- ctx.clearRect(0,0,innerWidth,innerHeight);
+ const rect=canvas.getBoundingClientRect();
+ ctx.clearRect(0,0,rect.width,rect.height);
  stars.forEach(s=>{
   ctx.beginPath();
   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
@@ -239,79 +538,91 @@ function drawStars(){
   ctx.fill();
  });
 }
-addEventListener("resize",()=>{makeStars();drawStars();});
-makeStars();drawStars();
+makeStars();
+window.addEventListener("resize",makeStars);
 
-/* Gambia seasonal calendar */
+/* SIMULATION */
 const slider=document.getElementById("daySlider");
 const earth=document.getElementById("earthGroup");
-const dayDisplay=document.getElementById("dayDisplay");
-const dayValue=document.getElementById("dayValue");
-const seasonName=document.getElementById("seasonName");
-const seasonDate=document.getElementById("seasonDate");
-const explanation=document.getElementById("explanation");
 const playButton=document.getElementById("play");
-
-const cx=400,cy=335,radius=255;
 let timer=null,playing=false;
 
-/*
-  Non-leap-year seasonal approximation:
-  Dry: January–May and November–December
-  Rainy: June–October
-  June 1 = day 152
-  November 1 = day 305
-*/
+const months=[
+ {name:"January",days:31},
+ {name:"February",days:28},
+ {name:"March",days:31},
+ {name:"April",days:30},
+ {name:"May",days:31},
+ {name:"June",days:30},
+ {name:"July",days:31},
+ {name:"August",days:31},
+ {name:"September",days:30},
+ {name:"October",days:31},
+ {name:"November",days:30},
+ {name:"December",days:31}
+];
+
+const monthStart=[];
+let total=0;
+months.forEach(m=>{monthStart.push(total+1);total+=m.days;});
+
+function getMonth(day){
+ for(let i=11;i>=0;i--){
+  if(day>=monthStart[i])return i;
+ }
+ return 0;
+}
 
 function getSeason(day){
- return (day>=152 && day<=304) ? "rainy" : "dry";
-}
-
-function monthName(day){
- const date=new Date(2025,0,day);
- return date.toLocaleDateString("en-GB",{day:"numeric",month:"long"});
-}
-
-function update(){
- const d=Number(slider.value);
- const angle=((d-1)/365)*Math.PI*2-Math.PI/2;
- const x=cx+radius*Math.cos(angle);
- const y=cy+radius*Math.sin(angle);
-
- earth.setAttribute("transform",`translate(${x} ${y})`);
- dayDisplay.textContent="DAY "+d;
- dayValue.textContent=d+" / 365";
-
- const season=getSeason(d);
- const rainy=season==="rainy";
-
- if(rainy){
-  seasonName.textContent="RAINY SEASON";
-  seasonName.style.color="#38a9e8";
-  seasonDate.textContent="June – October";
-  explanation.innerHTML=
-   "<strong>Rainy season in The Gambia.</strong><br>"+
-   "Moist south-westerly monsoon winds bring increased cloud cover, humidity "+
-   "and rainfall. Most annual rainfall occurs during this period.";
- }else{
-  seasonName.textContent="DRY SEASON";
-  seasonName.style.color="#f4b942";
-  seasonDate.textContent="November – May";
-  explanation.innerHTML=
-   "<strong>Dry season in The Gambia.</strong><br>"+
-   "Rainfall is generally scarce. Dry north-easterly Harmattan winds may "+
-   "bring dusty conditions, especially during the cooler months.";
- }
-
- document.getElementById("dryTrack").style.opacity=rainy?".35":"1";
- document.getElementById("rainTrack").style.opacity=rainy?"1":".35";
+ // Approximate calendar: June 1 through October 31.
+ return day>=152&&day<=304?"rain":"dry";
 }
 
 function stop(){
  playing=false;
  clearInterval(timer);
  timer=null;
- playButton.textContent="▶ PLAY CYCLE";
+ playButton.textContent="▶ PLAY";
+}
+
+function update(){
+ const d=Number(slider.value);
+ const monthIndex=getMonth(d);
+ const season=getSeason(d);
+ const month=months[monthIndex].name;
+
+ // Earth moves around an illustrative circular orbit.
+ const angle=((d-1)/365)*Math.PI*2-Math.PI/2;
+ const x=300+220*Math.cos(angle);
+ const y=325+220*Math.sin(angle);
+ earth.setAttribute("transform",`translate(${x} ${y})`);
+
+ const rainy=season==="rain";
+ const color=rainy?"#38a9e8":"#f4b942";
+ const name=rainy?"RAINY SEASON":"DRY SEASON";
+ const period=rainy?"JUNE – OCTOBER":"NOVEMBER – MAY";
+
+ document.getElementById("dayValue").textContent=d+" / 365";
+ document.getElementById("currentDay").textContent=d;
+ document.getElementById("currentMonth").textContent=month.slice(0,3).toUpperCase();
+ document.getElementById("currentSeason").textContent=rainy?"RAINY":"DRY";
+ document.getElementById("currentSeason").style.color=color;
+ document.getElementById("middleSeason").textContent=name+" | "+period;
+ document.getElementById("middleSeason").style.color=color;
+
+ document.getElementById("seasonDescription").textContent=rainy
+ ? "The rainy season is characterised by moist south-westerly monsoon winds, increased cloud cover and most of the country's annual rainfall. Rainfall is typically concentrated between June and October."
+ : "The dry season is generally characterised by little rainfall. Dry north-easterly Harmattan winds can bring dusty conditions, especially during the cooler part of the season.";
+
+ document.getElementById("controlStatus").textContent=
+ "Day "+d+" of 365 | "+month+" | "+name;
+
+ document.querySelectorAll(".month").forEach((el,i)=>{
+  el.style.outline=i===monthIndex?"2px solid white":"none";
+  el.style.transform=i===monthIndex?"scale(1.08)":"scale(1)";
+ });
+
+ document.getElementById("seasonName");
 }
 
 function play(){
@@ -330,33 +641,42 @@ slider.addEventListener("input",()=>{stop();update();});
 playButton.onclick=play;
 
 document.getElementById("previous").onclick=()=>{
- stop();
- slider.value=Number(slider.value)<=1?365:Number(slider.value)-1;
- update();
+ stop();slider.value=Number(slider.value)<=1?365:Number(slider.value)-1;update();
 };
 document.getElementById("next").onclick=()=>{
- stop();
- slider.value=Number(slider.value)>=365?1:Number(slider.value)+1;
- update();
+ stop();slider.value=Number(slider.value)>=365?1:Number(slider.value)+1;update();
 };
 document.getElementById("reset").onclick=()=>{
  stop();slider.value=1;update();
 };
+document.getElementById("selectDry").onclick=()=>{
+ stop();slider.value=355;update();
+};
+document.getElementById("selectRain").onclick=()=>{
+ stop();slider.value=200;update();
+};
+document.getElementById("monthSelect").onchange=e=>{
+ stop();slider.value=monthStart[Number(e.target.value)];update();
+};
 
-document.getElementById("dryTrack").onclick=()=>{
- stop();slider.value=355;update();
+/* DISPLAY SETTINGS */
+document.getElementById("starToggle").onchange=e=>{
+ canvas.style.display=e.target.checked?"block":"none";
 };
-document.getElementById("rainTrack").onclick=()=>{
- stop();slider.value=200;update();
+document.getElementById("orbitToggle").onchange=e=>{
+ document.getElementById("orbitPath").style.display=e.target.checked?"block":"none";
+ document.getElementById("dryArc").style.display=e.target.checked?"block":"none";
+ document.getElementById("rainArc").style.display=e.target.checked?"block":"none";
 };
-document.getElementById("dryLabel").onclick=()=>{
- stop();slider.value=355;update();
+document.getElementById("labelToggle").onchange=e=>{
+ document.getElementById("seasonLabels").style.display=e.target.checked?"block":"none";
 };
-document.getElementById("rainLabel").onclick=()=>{
- stop();slider.value=200;update();
+document.getElementById("axisToggle").onchange=e=>{
+ document.getElementById("earthAxis").style.display=e.target.checked?"block":"none";
 };
 
 update();
 </script>
 </body>
 </html>
+
